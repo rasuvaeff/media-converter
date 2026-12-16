@@ -448,8 +448,7 @@ false negative.
     write `/`, and the commit test fails), and the throws for a failed
     `mkdir` of the staging/backup directory, a failed `copy` of a backup, an
     unreadable or unwritable staged playlist (root ignores file modes; the
-    staging directory name is random) and the unreachable "artifact list cannot
-    be empty" guard (the staged output is always committed).
+    staging directory name is random).
   - Negative-duration guards (`Thumbnail`, `Trim`, `AnimatedPreview`:
     `$duration->toMicros() < 0`) are unreachable: `Duration` already rejects a
     negative value, so the `throw` never runs and its mutant is Not Covered.

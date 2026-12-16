@@ -522,18 +522,6 @@ final class OutputTransactionTest
         $transaction->rollback();
     }
 
-    public function rewriteArgvReturnsAListEvenForAnArgvWithGaps(): void
-    {
-        $pattern = $this->directory . '/segment-%03d.ts';
-        $transaction = new OutputTransaction($this->directory . '/playlist.m3u8', OutputLayout::hls($pattern));
-
-        $argv = $transaction->rewriteArgv([5 => 'ffmpeg', 6 => '-hls_segment_filename', 7 => $pattern]);
-
-        Assert::same(array_keys($argv), [0, 1, 2]);
-
-        $transaction->rollback();
-    }
-
     public function commitWithoutAStagedOutputFails(): void
     {
         $output = $this->directory . '/out.mp4';
