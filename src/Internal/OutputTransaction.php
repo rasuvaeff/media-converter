@@ -125,7 +125,17 @@ final class OutputTransaction
 
         $argv[$index + 1] = $this->stagingDirectory . '/' . basename($pattern);
 
-        return $argv;
+        /**
+         * The isset() guard above proves the offset already exists, so the
+         * assignment overwrites an existing element and the contiguous list
+         * keys survive it; asserted for psalm releases that cannot infer
+         * that themselves.
+         *
+         * @var list<string> $rewrittenArgv
+         */
+        $rewrittenArgv = $argv;
+
+        return $rewrittenArgv;
     }
 
     public function reset(): void
@@ -182,7 +192,17 @@ final class OutputTransaction
                 fn(string $left, string $right): int => ($left === $this->outputPath ? -1 : 0) <=> ($right === $this->outputPath ? -1 : 0),
             );
 
-            return $this->committedArtifacts;
+            /**
+             * $targets always contains the staged output path (the in_array()
+             * check above throws otherwise), so the append loop ran at least
+             * once and the artifact list cannot be empty; asserted for psalm
+             * releases that cannot infer non-emptiness through the loop.
+             *
+             * @var non-empty-list<string> $committed
+             */
+            $committed = $this->committedArtifacts;
+
+            return $committed;
         } finally {
             $this->releaseLock();
         }
