@@ -125,7 +125,7 @@ final class OutputTransaction
 
         $argv[$index + 1] = $this->stagingDirectory . '/' . basename($pattern);
 
-        return array_values($argv);
+        return $argv;
     }
 
     public function reset(): void
@@ -181,10 +181,6 @@ final class OutputTransaction
                 $this->committedArtifacts,
                 fn(string $left, string $right): int => ($left === $this->outputPath ? -1 : 0) <=> ($right === $this->outputPath ? -1 : 0),
             );
-
-            if ($this->committedArtifacts === []) {
-                throw new \LogicException('Committed output artifact list cannot be empty');
-            }
 
             return $this->committedArtifacts;
         } finally {
