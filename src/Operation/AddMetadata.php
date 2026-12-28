@@ -26,7 +26,12 @@ final readonly class AddMetadata implements OperationInterface
     ];
 
     /**
-     * @param non-empty-array<string, string|int> $tags map of whitelisted metadata keys to values
+     * Not `non-empty-array` on purpose: the constructor is what rejects an
+     * empty map, at runtime, for callers no analyzer checks — and Psalm 7.48+
+     * reports that guard as dead code when the docblock already promises
+     * non-emptiness.
+     *
+     * @param array<string, string|int> $tags map of whitelisted metadata keys to values
      */
     public function __construct(
         private array $tags,
