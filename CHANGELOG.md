@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Psalm 7.48+ compatibility: `AddMetadata`'s `$tags` is documented as
+  `array<string, string|int>` (was `non-empty-array<string, string|int>`). The
+  constructor has always rejected an empty map with `InvalidArgumentException`
+  ("Metadata tags cannot be empty") and still does; Psalm now reads a promoted
+  property like a declared one, which made that guard dead code against the
+  docblock's own promise. Docblock only, no runtime change: an empty map was a
+  runtime error before and is a runtime error now — it is no longer also a
+  static one.
+
 ## 1.2.3 — 2026-11-27
 
 - Docs: the agent skill no longer suggests `run()` returns `ConversionFailed`: it returns `ConversionResult` and throws `ConversionFailed`.
