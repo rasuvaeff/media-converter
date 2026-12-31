@@ -482,11 +482,12 @@ false negative.
 - `examples/` is part of the public contract: keep scripts runnable (they
   print the composed argv, no ffmpeg needed) and update `examples/README.md`
   when usage changes.
-- **CI workflows are SHA-pinned.** Every `uses:` references a 40-char commit
-  SHA with a `# vN` comment; `permissions: { contents: read }`,
-  `persist-credentials: false` on every checkout. Verify with
-  `zizmor --persona=auditor .github/`. `mbstring` is required in every job
-  (property-testing).
+- **CI steps live in [`rasuvaeff/ci`](https://github.com/rasuvaeff/ci).** The
+  workflows here keep the jobs, their names and the PHP matrix, and call
+  `rasuvaeff/ci/<action>@v1`. Fix a step there, not here. Job names are
+  required checks and `release.yml` looks them up: do not rename them. Any
+  other `uses:` must reference a 40-char commit SHA with a `# vN` comment.
+  Verify with `zizmor --persona=auditor .github/`.
 
 ## When you finish
 
